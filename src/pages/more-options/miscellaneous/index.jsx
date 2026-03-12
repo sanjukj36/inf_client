@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Copy, RefreshCcw } from "lucide-react";
 import { toast } from "react-hot-toast";
+import { Copy, RefreshCcw } from "lucide-react";
 import { PageWrapper } from "@/components/layout/page-wrapper";
 import { Title } from "@/components/layout/title";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,6 @@ function Miscellaneous() {
     setLoading(true);
     // eslint-disable-next-line no-unused-vars
     const [data, err] = await miscellaneousApi.getMiscellaneousDataAPI();
-
 
     if (data) {
       store.setData(data);
@@ -83,7 +82,12 @@ function Miscellaneous() {
           </Button>
           <SearchComponent />
         </div>
-        <Button onClick={handleCopyAll} size="icon" variant="outline" title="Copy All Displayed Data">
+        <Button
+          onClick={handleCopyAll}
+          size="icon"
+          variant="outline"
+          title="Copy All Displayed Data"
+        >
           <Copy size={18} />
         </Button>
       </div>
