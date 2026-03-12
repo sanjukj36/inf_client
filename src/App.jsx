@@ -1,20 +1,27 @@
 import "./App.css";
 import { Toaster } from "react-hot-toast";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { Header } from "@/components/partials/header";
-import { Sidebar } from "@/components/partials/Sidebar";
-import { hideUrls, urls } from "@/url/url";
-import { SecondNavigation } from "./components/partials/second-navigation";
+import { SidebarNav } from "@/components/partials/sidebar-nav";
+import { urls } from "@/url/url";
 import { AlarmHistoricalProvider } from "./context/alarm-historical-context";
 
 function App() {
+
+
   return (
-    <div className="w-full h-screen overflow-x-hidden bg-background flex flex-col">
+    <div className="w-full h-screen overflow-hidden bg-background flex flex-col">
       <AlarmHistoricalProvider>
         <Header />
-        <div className="w-full h-full grid grid-cols-[auto_100px]">
-          <div className="flex w-full h-full">
+        <div className="flex flex-1 overflow-hidden">
+          <SidebarNav />
+          <main className="flex-1 overflow-auto">
             <Routes>
+              {/* Redirect root "/" to "/inf-module" */}
+              <Route
+                path="/"
+                element={<Navigate to="/inf-module" replace />}
+              />
               {urls.map((item, key) => (
                 <Route key={key} path={item?.url} element={item?.element}>
                   {item?.sub?.map((subItem, subKey) => (
@@ -26,24 +33,14 @@ function App() {
                   ))}
                 </Route>
               ))}
-              {/*
-            {hideUrls.map((item, key) => (
-              <Route key={key} path={item?.url} element={item?.element}>
-                {item?.sub?.map((subItem, subKey) => (
-                  <Route
-                    key={subKey}
-                    path={subItem?.url}
-                    element={subItem?.element}
-                  />
-                ))}
-              </Route>
-            ))}
-            */}
+              {/* Catch-all: redirect any unmatched path to "/inf-module" */}
+              <Route
+                path="*"
+                element={<Navigate to="/inf-module" replace />}
+              />
             </Routes>
-          </div>
-          <Sidebar />
+          </main>
         </div>
-        <SecondNavigation />
         <Toaster position="bottom-left" reverseOrder={false} />
       </AlarmHistoricalProvider>
     </div>

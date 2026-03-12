@@ -202,38 +202,43 @@ export const hideUrls = [
 // ];
 
 export const urls = [
+  // {
+  //   title: "More Options",
+  //   url: "more-options",
+  //   element: createElement(MoreOptions),
+  //   sub: [
+  //     {
+  //       title: "Miscellaneous",
+  //       url: "",
+  //       element: createElement(Miscellaneous)
+  //     }
+  //   ]
+  // },
+  // {
+  //   title: "INF Module",
+  //   url: "inf-module",
+  //   element: createElement(InfModule),
+  //   sub: [
   {
-    title: "More Options",
-    url: "more-options",
-    element: createElement(MoreOptions),
-    sub: [
-      {
-        title: "Miscellaneous",
-        url: "",
-        element: createElement(Miscellaneous)
-      }
-    ]
+    title: "Telemetry Equipment Status",
+    url: "inf-module",
+    element: createElement(TelemetryEquipmentStatus)
   },
   {
-    title: "INF Module",
-    url: "inf-module",
-    element: createElement(InfModule),
-    sub: [
-      {
-        title: "Telemetry Equipment Status",
-        url: "",
-        element: createElement(TelemetryEquipmentStatus)
-      },
-      {
-        title: "Database",
-        url: "database",
-        element: createElement(DataBase)
-      },
-      {
-        title: "Alarm List",
-        url: "alarm-list",
-        element: createElement(AlarmList)
-      }
-    ]
-  }
+    title: "Database",
+    url: "database",
+    element: createElement(DataBase)
+  },
+  {
+    title: "Miscellaneous",
+    url: "more-options",
+    element: createElement(Miscellaneous)
+  },
+  {
+    title: "Alarm List",
+    url: "alarm-list",
+    element: createElement(AlarmList)
+  },
+  // ]
+  // }
 ];

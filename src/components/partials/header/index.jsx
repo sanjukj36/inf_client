@@ -1,33 +1,63 @@
-import PropTypes from "prop-types";
-import iconMenu from "@/assets/icons/menu.svg";
-import { useStore } from "@/store/second-navigation";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { Menu } from "lucide-react";
 import { AlertNotificationMenu } from "./alert-notification";
-import { NavigationMenu } from "./navigation-menu";
-
-Header.propTypes = {};
+import { urls } from "@/url/url";
+import { useSidebarStore } from "@/store/sidebar";
 
 export function Header() {
-  const store = useStore(state => state);
-  const handleClick = () => {
-    // return true;
-    store.setShow(!store.show);
-  };
+  const { toggleExpanded } = useSidebarStore();
+  const { pathname } = useLocation();
+  const [pageTitle, setPageTitle] = useState("");
+
+  useEffect(() => {
+    const currentPath = pathname.split("/")[1] || "";
+    const currentItem = urls.find(item => item.url === currentPath);
+    if (currentItem) {
+      const subPath = pathname.split("/")[2] || "";
+      const subItem = currentItem.sub?.find(s => s.url === subPath);
+      if (subItem && subPath) {
+        setPageTitle(`${currentItem.title} / ${subItem.title}`);
+      } else {
+        setPageTitle(currentItem.title);
+      }
+    } else {
+      setPageTitle("Dashboard");
+    }
+  }, [pathname]);
+
   return (
-    <div className="w-full z-10 py-0.5 flex gap-2 shadow-[0_0_5px_1px_rgba(0,0,0,0.5)] bg-accent h-[55px]">
-      <div className="basis-1 flex-grow h-full flex items-center p-0.5">
-        {/* <div
-          onClick={handleClick}
-          className="hover:bg-secondary transition-colors hover:opacity-100"
+    <header className="w-full z-10 flex items-center shadow-[0_0_5px_1px_rgba(0,0,0,0.3)] bg-accent h-[46px]">
+      {/* Left: Menu toggle + Breadcrumb */}
+      <div className="flex-1 flex items-center gap-2 px-3 h-full">
+        <button
+          onClick={toggleExpanded}
+          className="p-1.5 rounded hover:bg-muted transition-colors"
+          title="Toggle sidebar"
         >
-          <img className="w-[40px] cursor-pointer" src={iconMenu} />
-        </div> */}
+          <Menu size={18} className="text-foreground/70" />
+        </button>
+
+        <div className="flex items-center gap-2">
+          <img
+            src="/apple-touch-icon.png"
+            alt="Mari Apps Logo"
+            className="h-7 w-7 object-contain"
+          />
+          <div className="h-5 w-px bg-border" />
+          <span className="text-xs font-semibold text-foreground/80 tracking-wide uppercase">
+            {pageTitle}
+          </span>
+        </div>
       </div>
-      <div className="basis-1 flex-grow ml-auto p-0.5">
+
+      {/* Center: Alerts */}
+      <div className="flex items-center justify-center h-full">
         <AlertNotificationMenu />
       </div>
-      <div className="basis-1 flex-grow ml-auto flex items-end p-0.5">
-        <NavigationMenu />
-      </div>
-    </div>
+
+      {/* Right: Spacer to balance the layout */}
+      <div className="flex-1" />
+    </header>
   );
 }
