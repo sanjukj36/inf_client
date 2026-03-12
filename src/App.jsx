@@ -41,7 +41,7 @@ function App() {
               </Routes>
             </main>
           </div>
-          <Toaster position="bottom-left" reverseOrder={false} />
+          <Toaster position="bottom-right" reverseOrder={false} />
         </AlarmHistoricalProvider>
       </TooltipProvider>
     </div>

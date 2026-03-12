@@ -119,14 +119,14 @@ function DataCard({ data }) {
 
   const handleCopy = async e => {
     e.stopPropagation();
-    const textToCopy = data?.title || "";
+    const textToCopy = JSON.stringify(data, null, 2);
 
     // Method 1: Modern Clipboard API (Requires Secure Context - HTTPS/Localhost)
     if (navigator.clipboard && window.isSecureContext) {
       try {
         await navigator.clipboard.writeText(textToCopy);
         setCopied(true);
-        toast.success("Title copied to clipboard");
+        toast.success("Data copied to clipboard");
         setTimeout(() => setCopied(false), 2000);
         return;
       } catch (err) {
@@ -150,7 +150,7 @@ function DataCard({ data }) {
 
       if (successful) {
         setCopied(true);
-        toast.success("Tag copied to clipboard");
+        toast.success("Data copied to clipboard");
         setTimeout(() => setCopied(false), 2000);
       } else {
         throw new Error("Unable to copy");
@@ -164,8 +164,8 @@ function DataCard({ data }) {
   return (
     <BoxCard className="p-4 w-full h-full bg-white shadow-sm hover:shadow-md transition group">
       <div className="flex items-center justify-between gap-2 overflow-hidden">
-        {/* Left Side: Title + Copy Button */}
-        <div className="flex items-center gap-1.5 min-w-0 flex-1">
+        {/* Left Side: Title */}
+        <div className="flex items-center min-w-0 flex-1">
           <Tooltip>
             <TooltipTrigger asChild>
               <p className="text-gray-700 font-medium truncate cursor-default">
@@ -176,52 +176,28 @@ function DataCard({ data }) {
               <p>{data?.title}</p>
             </TooltipContent>
           </Tooltip>
+        </div>
+
+        {/* Right Side: Value + Copy Button */}
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="min-w-[5em] max-w-min px-2 focus:outline-none font-semibold rounded-xl text-center text-nowrap bg-gradient-to-b from-secondary to-input text-accent-foreground">
+            <span className="text-gray-900 font-semibold">
+              {data?.value} {data?.unit}
+            </span>
+          </div>
           <button
             onClick={handleCopy}
             className="p-1 rounded-md hover:bg-gray-100 text-gray-400 hover:text-primary transition-all opacity-0 group-hover:opacity-100 flex-shrink-0"
-            title="Copy title"
+            title="Copy data"
           >
             {copied ? (
               <Check size={14} className="text-green-600" />
             ) : (
-              <Copy
-                size={14}
-                className="t
-              ext-muted-foreground"
-              />
+              <Copy size={14} className="text-muted-foreground" />
             )}
           </button>
         </div>
-
-        {/* Right Side: Value */}
-        <div className="min-w-[5em] max-w-min px-2 focus:outline-none font-semibold rounded-xl text-center text-nowrap bg-gradient-to-b from-secondary to-input text-accent-foreground flex-shrink-0">
-          <span className="text-gray-900 font-semibold">{data?.value}</span>
-        </div>
       </div>
-    </BoxCard>
-  );
-  return (
-    <BoxCard className="p-2 flex items-center text-sm w-full h-full">
-      <div className="flex justify-between">
-        <p>{data?.title}</p>
-        <ReadOnlyInput value={data.value} />
-      </div>
-    </BoxCard>
-  );
-  return (
-    <BoxCard className="p-2 flex items-center text-sm w-full h-full">
-      <div className="mr-2 text-muted-foreground font-semibold">
-        <p>{data?.register_no}</p>
-      </div>
-      <p>{data?.title}</p>
-      {data?.data_type === RESPONSE_DATA_TYPE.bool ? (
-        <Switch className="ml-auto" checked={data.value} />
-      ) : (
-        <>
-          <ReadOnlyInput value={data.value} />
-          <p className="min-w-[3em] text-end">{data.unit}</p>
-        </>
-      )}
     </BoxCard>
   );
 }
