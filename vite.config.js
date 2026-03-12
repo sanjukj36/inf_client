@@ -56,8 +56,8 @@ export default defineConfig({
     })
   ],
   server: {
-    // host: "172.168.0.81",
-    host: "192.168.18.175",
+    host: "172.168.0.81",
+    // host: "192.168.18.175",
     port: 3001
   },
   resolve: {
