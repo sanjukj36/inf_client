@@ -1,29 +1,29 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  ChevronRight,
+  Activity,
+  Anchor,
+  ArrowUpDown,
+  Bell,
   ChevronLeft,
+  ChevronRight,
+  Database,
+  Droplets,
+  Gauge,
+  Layers3,
   LayoutDashboard,
+  Monitor,
+  MoreHorizontal,
   Settings,
   Ship,
-  Anchor,
-  Gauge,
-  Droplets,
-  Wind,
   Thermometer,
-  ArrowUpDown,
-  MoreHorizontal,
-  Monitor,
-  Database,
-  Bell,
-  Wrench,
   Video,
-  Layers3,
-  Activity
+  Wind,
+  Wrench
 } from "lucide-react";
-import { urls } from "@/url/url";
 import { useSidebarStore } from "@/store/sidebar";
+import { urls } from "@/url/url";
 
 // Icon mapping for navigation items
 const iconMap = {
@@ -66,7 +66,7 @@ export function SidebarNav() {
     setExpandedSection(currentPath);
   }, [pathname]);
 
-  const handleNavigate = (item) => {
+  const handleNavigate = item => {
     navigate(item.url);
     setActiveParent(item.url);
     setExpandedSection(item.url);
@@ -77,7 +77,7 @@ export function SidebarNav() {
     navigate(fullPath);
   };
 
-  const toggleSection = (url) => {
+  const toggleSection = url => {
     setExpandedSection(prev => (prev === url ? "" : url));
   };
 
@@ -107,7 +107,9 @@ export function SidebarNav() {
           const isActive = activeParent === item.url;
           const isExpSection = expandedSection === item.url;
           const hasSubs =
-            item.sub && item.sub.length > 0 && item.sub[0]?.title !== "Sub title";
+            item.sub &&
+            item.sub.length > 0 &&
+            item.sub[0]?.title !== "Sub title";
 
           return (
             <div key={index} className="mb-0.5">
@@ -121,9 +123,10 @@ export function SidebarNav() {
                 }}
                 className={`
                   w-full flex items-center gap-3 px-3 py-2.5 text-xs font-medium transition-all duration-200 relative group
-                  ${isActive
-                    ? "bg-accent/20 text-primary-foreground border-l-2 border-accent"
-                    : "hover:bg-accent/10 border-l-2 border-transparent"
+                  ${
+                    isActive
+                      ? "bg-accent/20 text-primary-foreground border-l-2 border-accent"
+                      : "hover:bg-accent/10 border-l-2 border-transparent"
                   }
                 `}
                 whileTap={{ scale: 0.97 }}
@@ -131,8 +134,11 @@ export function SidebarNav() {
               >
                 <Icon
                   size={18}
-                  className={`flex-shrink-0 transition-colors ${isActive ? "text-accent" : "text-primary-foreground/70 group-hover:text-primary-foreground"
-                    }`}
+                  className={`flex-shrink-0 transition-colors ${
+                    isActive
+                      ? "text-accent"
+                      : "text-primary-foreground/70 group-hover:text-primary-foreground"
+                  }`}
                 />
 
                 <AnimatePresence>
@@ -156,7 +162,10 @@ export function SidebarNav() {
                     transition={{ duration: 0.2 }}
                     className="flex-shrink-0"
                   >
-                    <ChevronRight size={12} className="text-primary-foreground/50" />
+                    <ChevronRight
+                      size={12}
+                      className="text-primary-foreground/50"
+                    />
                   </motion.div>
                 )}
 
@@ -194,17 +203,19 @@ export function SidebarNav() {
                           }
                           className={`
                             w-full flex items-center gap-2.5 pl-8 pr-3 py-2 text-[11px] transition-all duration-200 relative
-                            ${subIsActive
-                              ? "bg-accent/15 text-primary-foreground font-semibold"
-                              : "text-primary-foreground/60 hover:text-primary-foreground hover:bg-accent/8"
+                            ${
+                              subIsActive
+                                ? "bg-accent/15 text-primary-foreground font-semibold"
+                                : "text-primary-foreground/60 hover:text-primary-foreground hover:bg-accent/8"
                             }
                           `}
                           whileTap={{ scale: 0.97 }}
                         >
                           <SubIcon
                             size={14}
-                            className={`flex-shrink-0 ${subIsActive ? "text-accent" : ""
-                              }`}
+                            className={`flex-shrink-0 ${
+                              subIsActive ? "text-accent" : ""
+                            }`}
                           />
                           <span className="whitespace-nowrap overflow-hidden text-left">
                             {subItem.title}

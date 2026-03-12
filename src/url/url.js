@@ -238,7 +238,7 @@ export const urls = [
     title: "Alarm List",
     url: "alarm-list",
     element: createElement(AlarmList)
-  },
+  }
   // ]
   // }
 ];

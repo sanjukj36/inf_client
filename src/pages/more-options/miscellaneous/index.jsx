@@ -21,6 +21,7 @@ function Miscellaneous() {
     setLoading(true);
     // eslint-disable-next-line no-unused-vars
     const [data, err] = await miscellaneousApi.getMiscellaneousDataAPI();
+
     if (data) {
       store.setData(data);
       store.setFilteredData(data);
